@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miniso Jaynagar | Official Store</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #FF4757; /* Softer, cuter red */
+            --secondary: #2ED573;
+            --dark: #2F3542;
+            --light: #F1F2F6;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.7);
+            --shadow-sm: 0 4px 15px rgba(0,0,0,0.05);
+            --shadow-lg: 0 15px 35px rgba(0,0,0,0.1);
+            --radius: 24px;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        body { 
+            background-color: #FAFAFA; 
+            color: var(--dark); 
+            overflow-x: hidden; 
+            background-image: radial-gradient(#FFECEC 1px, transparent 1px);
+            background-size: 40px 40px; /* Cute subtle pattern */
+        }
+
+        /* --- HEADER --- */
+        header {
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.4s ease;
+        }
+        
+        .logo { 
+            font-size: 1.8rem; font-weight: 800; color: var(--primary); 
+            display: flex; align-items: center; gap: 10px;
+            text-shadow: 2px 2px 0px rgba(255, 71, 87, 0.1);
+        }
+        .logo i { font-size: 1.4rem; animation: bounce 2s infinite; }
+        
+        .store-status { 
+            font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; gap: 8px; 
+            background: rgba(46, 213, 115, 0.1); color: var(--secondary); 
+            padding: 8px 18px; border-radius: 50px; 
+            border: 1px solid rgba(46, 213, 115, 0.2);
+            transition: transform 0.2s;
+        }
+        .store-status:hover { transform: scale(1.05); }
+        .status-dot { 
+            width: 10px; height: 10px; background: var(--secondary); border-radius: 50%; 
+            box-shadow: 0 0 0 3px rgba(46, 213, 115, 0.2); 
+            animation: pulse 1.5s infinite; 
+        }
+
+        /* --- HERO SECTION --- */
+        .store-hero {
+            position: relative;
+            width: 90%;
+            margin: 20px auto;
+            height: 65vh;
+            min-height: 500px;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            
+            /* STORE IMAGE */
+            background: url('store_entrance.jpg.jpeg') center/cover no-repeat;
+            
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(255, 71, 87, 0.8), rgba(255, 127, 80, 0.4));
+            mix-blend-mode: multiply;
+            opacity: 0.6;
+        }
+        
+        .hero-content {
+            position: relative; z-index: 2; color: white; padding: 20px;
+            animation: floatUp 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        
+        .hero-badge {
+            background: rgba(255,255,255,0.2); backdrop-filter: blur(5px);
+            padding: 8px 20px; border-radius: 30px; font-size: 0.9rem; font-weight: 600;
+            display: inline-block; margin-bottom: 15px; border: 1px solid rgba(255,255,255,0.4);
+        }
+        
+        .hero-title { 
+            font-size: 4rem; font-weight: 800; line-height: 1.1; margin-bottom: 15px; 
+            letter-spacing: -1px; text-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .visit-btn { 
+            margin-top: 20px;
+            padding: 18px 45px; background: white; color: var(--primary); border: none; 
+            border-radius: 50px; font-weight: 700; font-size: 1.1rem; cursor: pointer; 
+            text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+            transition: all 0.3s cubic-bezier(0.3, 1.5, 0.5, 1); 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        .visit-btn:hover { 
+            transform: translateY(-5px) scale(1.05); 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2); 
+            background: #fff0f0;
+        }
+        .visit-btn:active { transform: scale(0.95); }
+
+        /* --- FILTERS --- */
+        .filter-wrapper { 
+            padding: 0 5%; margin: 3rem 0; 
+            position: sticky; top: 90px; z-index: 90;
+        }
+        .filter-glass {
+            background: rgba(255,255,255,0.8); backdrop-filter: blur(10px);
+            padding: 10px 20px; border-radius: 50px;
+            box-shadow: var(--shadow-sm); border: 1px solid rgba(255,255,255,0.5);
+            display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none;
+        }
+        .filter-glass::-webkit-scrollbar { display: none; }
+        
+        .pill {
+            padding: 10px 25px; border: none; border-radius: 30px; 
+            background: transparent; color: #666;
+            white-space: nowrap; cursor: pointer; transition: all 0.3s ease; 
+            font-size: 0.95rem; font-weight: 600;
+        }
+        .pill:hover { background: rgba(0,0,0,0.05); color: var(--primary); }
+        .pill.active { background: var(--primary); color: white; box-shadow: 0 5px 15px rgba(255, 71, 87, 0.3); }
+
+        /* --- PRODUCT GRID --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 35px;
+            padding: 0 5% 6rem 5%;
+        }
+        
+        .card {
+            background: white; border-radius: var(--radius); 
+            overflow: hidden; cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.3, 1.5, 0.5, 1); /* Bouncy effect */
+            position: relative;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid white;
+            opacity: 0; /* Hidden for animation */
+        }
+        .card:hover { 
+            transform: translateY(-12px); 
+            box-shadow: 0 20px 40px rgba(255, 71, 87, 0.15); 
+            border-color: #ffe0e0;
+        }
+        
+        /* Image Area */
+        .img-box {
+            width: 100%; height: 260px;
+            background: #F8F9FA;
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+        }
+        .img-box img {
+            width: 85%; height: 85%; object-fit: contain;
+            transition: transform 0.5s ease;
+            mix-blend-mode: multiply;
+        }
+        .card:hover .img-box img { transform: scale(1.15) rotate(3deg); }
+        
+        /* Heart Icon */
+        .like-btn {
+            position: absolute; top: 15px; right: 15px;
+            width: 35px; height: 35px; border-radius: 50%;
+            background: white; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            color: #ddd; font-size: 1.1rem; transition: 0.3s;
+            z-index: 10;
+        }
+        .card:hover .like-btn { color: var(--primary); transform: scale(1.1); }
+        
+        /* Info Area */
+        .info { padding: 1.5rem; text-align: left; }
+        .cat-tag { 
+            font-size: 0.75rem; color: #888; font-weight: 700; text-transform: uppercase; 
+            letter-spacing: 1px; margin-bottom: 5px; display: block;
+        }
+        .title { 
+            font-size: 1.05rem; font-weight: 600; color: var(--dark); 
+            margin-bottom: 10px; line-height: 1.4;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; height: 3em;
+        }
+        
+        .bottom-row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+        .price { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+        .price small { font-size: 0.9rem; font-weight: 500; color: #aaa; text-decoration: line-through; margin-left: 5px; }
+        
+        .buy-icon {
+            width: 32px; height: 32px; background: var(--dark); color: white;
+            border-radius: 10px; display: flex; align-items: center; justify-content: center;
+            transition: 0.3s;
+        }
+        .card:hover .buy-icon { background: var(--primary); transform: rotate(90deg); }
+
+        /* --- FOOTER --- */
+        .footer { 
+            background: var(--dark); color: white; padding: 5rem 5% 2rem; 
+            border-radius: 50px 50px 0 0; position: relative; overflow: hidden;
+        }
+        .footer::before {
+            content: ''; position: absolute; top: -50px; left: -50px; width: 200px; height: 200px;
+            background: var(--primary); opacity: 0.1; border-radius: 50%; filter: blur(60px);
+        }
+        
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 50px; margin-bottom: 50px; position: relative; z-index: 1; }
+        
+        .f-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .f-item { display: flex; gap: 15px; margin-bottom: 15px; color: #ccc; align-items: flex-start; }
+        .f-item i { color: var(--primary); font-size: 1.2rem; margin-top: 4px; }
+        
+        .map-box { 
+            height: 250px; background: #444; border-radius: 20px; overflow: hidden; 
+            border: 2px solid #555; transition: 0.3s;
+        }
+        .map-box:hover { border-color: var(--primary); }
+        
+        .copyright { text-align: center; color: #666; padding-top: 30px; border-top: 1px solid #444; font-size: 0.9rem; }
+
+        /* --- KEYFRAMES --- */
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-10px);} 60% {transform: translateY(-5px);} }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(46, 213, 115, 0.4); } 70% { box-shadow: 0 0 0 10px rgba(46, 213, 115, 0); } 100% { box-shadow: 0 0 0 0 rgba(46, 213, 115, 0); } }
+        @keyframes floatUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes popIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+        /* --- MOBILE --- */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .store-hero { height: 500px; width: 95%; }
+            .grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+            .img-box { height: 180px; }
+            .title { font-size: 0.9rem; }
+            .price { font-size: 1.1rem; }
+            .like-btn { width: 30px; height: 30px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><i class="fas fa-shopping-bag"></i> MINISO <span>Jaynagar</span></div>
+    <div class="store-status">
+        <span class="status-dot"></span> Open Today
+    </div>
+</header>
+
+<div class="store-hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <span class="hero-badge">✨ Official Franchise</span>
+        <h1 class="hero-title">Discover Cute<br>& Aesthetic Life</h1>
+        <p><i class="fas fa-map-pin"></i> 11th Main Rd, 4th Block, Jayanagar</p>
+        <a href="#location" class="visit-btn">
+            Visit Store Now <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+</div>
+
+<div class="filter-wrapper">
+    <div class="filter-glass" id="filters">
+        <button class="pill active" onclick="filter('All', event)">All ✨</button>
+    </div>
+</div>
+
+<main class="grid" id="grid">
+    </main>
+
+<div class="footer" id="location">
+    <div class="footer-grid">
+        <div>
+            <div class="f-title"><i class="fas fa-store"></i> Visit Us</div>
+            <div class="f-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>123, 11th Main Rd, 4th Block,<br>Jayanagar, Bengaluru 560011</span>
+            </div>
+            <div class="f-item">
+                <i class="fas fa-clock"></i>
+                <span>Mon - Sun: 10:00 AM - 9:30 PM</span>
+            </div>
+            <div class="f-item">
+                <i class="fas fa-phone-alt"></i>
+                <span>+91 80 1234 5678</span>
+            </div>
+        </div>
+        
+        <div>
+            <div class="f-title"><i class="fas fa-map"></i> Location</div>
+            <div class="map-box">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.583329245464!2d77.58359207593257!3d12.93448458737747!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae15bce676903d%3A0x6b245e326c92d0d!2sJayanagar%204th%20Block%2C%20Jayanagar%2C%20Bengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1709228892994!5m2!1sen!2sin" 
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </div>
+    
+    <div class="copyright">
+        Made with ❤️ by Miniso Jaynagar Team
+    </div>
+</div>
+
+<script>
+    // --- PRODUCT DATA (Cleaned) ---
+    const products = [{"name": "Deep Cleansing Nose Strips(Bamboo Charcoal)", "cat": "Skincare", "price": "170.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/4897116386496-1-3D6FB3DA27/4897116386496-1.jpg"}, {"name": "Barbie Collection Studded Tumbler with Straw (700mL)", "cat": "Life Department", "price": "500.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symLink/2023042173942015-1-9806779557/2023042173942015-1.jpg"}, {"name": "Miniso Hand Sanitizer Gel 29ML (Pear)", "cat": "Personal Care &  Cleaning", "price": "100.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1750403725360/4894916015694-1.jpg"}, {"name": "Hoodie Penguin Plush Toy 32CM(Pig)", "cat": "Plush Toy", "price": "560.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/4894916000720-1.jpg"}, {"name": "Sitting Elephant Plush Toy 30CM(Grey)", "cat": "Plush Toy", "price": "460.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/4897116381439-1.jpg"}, {"name": "Miniso Wonderland Eau De Toilette 30ml(Dark Musk)", "cat": "Scented Products", "price": "400.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/30ML%E5%A5%87%E8%BF%B9%E4%B9%90%E5%9B%AD16466303516560.png"}, {"name": "Solid Color Steel Tumbler with Straw (1600mL)(Pink)", "cat": "Life Department", "price": "800.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symLink/2023060546290538-1-3315912859/2023060546290538-1.jpg"}, {"name": "Barbie Collection Double Wall Plastic Tumbler with Straw (600mL)", "cat": "Life Department", "price": "500.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/6942083555586-1-E951A5D9CD/6942083555586-1.jpg"}, {"name": "Cartoon Eye Mask (Animals)", "cat": "Apparel & Accessories", "price": "170.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6958085573213-1.jpg"}, {"name": "Foldable Travel Organizer Bag 4 Pack (Black)", "cat": "Life Department", "price": "450.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6941501518103-1.jpg"}, {"name": "Natural Beauty Facial Mask(Rice)", "cat": "Skincare", "price": "60.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/4260661756913-1-1B5A93B227/4260661756913-1.jpg"}, {"name": "Gray Series Storage Box with Lid (L)", "cat": "Life Department", "price": "500.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/6941856995116-1-136F487C0E/6941856995116-1.jpg"}, {"name": "Cute Rabbit Ear Box and Flatware Set\uff083pcs\uff09", "cat": "Life Department", "price": "230.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/4585901213514-1-5B25CEFEF0/4585901213514-1.jpg"}, {"name": "Dreamland Secret Eau De Toilette(Magic Rosy Clouds)", "cat": "Scented Products", "price": "200.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/15ml+%E5%A5%B3%E6%80%A715905940492332.png"}, {"name": "Miniso Sparkle Collection Shimmer Body Mist(Nebula)", "cat": "Scented Products", "price": "350.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1757239687093/4894916018855-1.jpg"}, {"name": "Miniso Wonderland Eau De Toilette 30ml(Lychee Rose)", "cat": "Scented Products", "price": "400.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/30ML%E5%A5%87%E8%BF%B9%E4%B9%90%E5%9B%AD16466303516561.png"}, {"name": "Barbie Collection Hourglass Jelly Bag", "cat": "Life Department", "price": "800.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/6942269597775-1-3628BE0F25/6942269597775-1.jpg"}, {"name": "Miniso Moisturizing Tinted Lip Balm 4.5G(Cherry)", "cat": "Skincare", "price": "120.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/%E5%8D%B0%E5%BA%A6%E6%B6%A6%E5%94%87%E8%86%8F+%E7%8E%AB%E7%91%B0%26amp%3B%E6%A8%B1%E6%A1%8316853516323140.png"}, {"name": "100ML Dazzle EDT Eau the Parfum(Stars)", "cat": "Scented Products", "price": "560.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/4260585875721-1.jpg"}, {"name": "Sanrio characters Portable Metal Wireless Speaker  Model: A127(Kuromi)", "cat": "Electronic Devices", "price": "1299.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/6942269505831-1-1ECD5EC0C2/6942269505831-1.jpg"}, {"name": "Penguin Plush Toy 28cm(Light Blue)", "cat": "Plush Toy", "price": "420.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/%E4%BC%81%E9%B9%8516033302944750.png"}, {"name": "Travel Storage Bag\uff08Medium\uff09", "cat": "Life Department", "price": "230.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/2008894910106-1.jpg"}, {"name": "Miniso Couple Penguin Plush Toy 25CM(Boy)", "cat": "Plush Toy", "price": "460.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/%E5%8D%B0%E5%BA%A6%E6%83%85%E4%BE%A3%E7%B3%BB%E5%88%97%E4%BC%81%E9%B9%85%E5%85%AC%E4%BB%9425CM%28%E7%94%B7%E7%94%9F%2917153956723082.png"}, {"name": "Dreamland Secret Eau De Toilette(Brilliant Stars)", "cat": "Scented Products", "price": "200.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/15ml+%E5%A5%B3%E6%80%A715905940492332.png"}, {"name": "Embroidered Eye Mask", "cat": "Apparel & Accessories", "price": "170.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6941501526702-1.jpg"}, {"name": "MINISO Monster Paradise Collection Soft & Comfy Facial Tissues (3 Pack)", "cat": "Personal Care &  Cleaning", "price": "210.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6936735358403-1.jpg"}, {"name": "Miniso Infinite Secrets EDP 75ml(Romantic Verse)", "cat": "Scented Products", "price": "590.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1726812658224/4894916013690-1.jpg"}, {"name": "We Bare Bears Collection 4.0 Ceramic Cup (255mL)", "cat": "Life Department", "price": "270.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/6941856937253-1-A7D742DE23/6941856937253-1.jpg"}, {"name": "We Bare Bears-Small Stitchbound Book(4pcs)", "cat": "Stationery & Gift", "price": "70.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6941447504703-1.jpg"}, {"name": "MINI FAMILY Rice Glowing Face Wash 100G", "cat": "Skincare", "price": "200.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1737425034524/4894916015014-1.jpg"}, {"name": "Miniso Gifford Bear Flower Fairy Series Plush Toy 25CM (Beige)", "cat": "Plush Toy", "price": "560.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1737422992477/4894916009822-1.jpg"}, {"name": "Mini Portable Standing Vented Brush", "cat": "Makeup Tools", "price": "150.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/2022062745689213-1.jpg"}, {"name": "Toothbrush Head Covers (9 pcs)", "cat": "Personal Care &  Cleaning", "price": "190.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6930387578608-1.jpg"}, {"name": "Barbie Collection Chanel Style Jelly Bag", "cat": "Life Department", "price": "800.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/6942269597782-1-3811E11763/6942269597782-1.jpg"}, {"name": "Gray Series Storage Box with Lid (S)", "cat": "Life Department", "price": "290.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/6941856995123-1-13CD8E8A0E/6941856995123-1.jpg"}, {"name": "Solid Color Memory Foam U-Shaped Pillow (Navy)", "cat": "Life Department", "price": "450.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1730699416167/6942083508179-1.jpg"}, {"name": "Miniso Dopamine Mood Sunscreen Lip Balm 4.5G(SPF30, PA+++,Pomegranate)", "cat": "Skincare", "price": "120.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/segmentPic/1723793428264/4894916009471-1.jpg"}, {"name": "Miniso Round Cotton Pads 100 Sheets(White)", "cat": "Personal Care &  Cleaning", "price": "130.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1755834581065/4894916017728-1.jpg"}, {"name": "Miniso Disney Fluffy Festival Stitch Plush Toy 32CM", "cat": "Plush Toy", "price": "1030.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/Fluffy+Stitch.jpg17471299902273.Fluffy+Stitch.jpg"}, {"name": "Miniso Disney Peekaboo Stitch Plush Toy 30CM", "cat": "Plush Toy", "price": "1030.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/Peekaboo+Stitch.jpg17471299902272.Peekaboo+Stitch.jpg"}, {"name": "Mini Family Toothbrush Case", "cat": "Life Department", "price": "170.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/\u7259\u5177\u76d2\u6df72021122090518476-1.jpg"}, {"name": "Miniso Hand Sanitizer Gel 29ML (Strawberry)", "cat": "Personal Care &  Cleaning", "price": "100.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1750403724995/4894916015663-1.jpg"}, {"name": "Dreamland Secret Eau De Toilette(Paradise Moonlight)", "cat": "Scented Products", "price": "200.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/15ml+%E5%A5%B3%E6%80%A715905940492332.png"}, {"name": "Barbie Collection Fine Fiber Extra Large Bath Towel", "cat": "Life Department", "price": "750.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/6942083585316-1-6626D142ED/6942083585316-1.jpg"}, {"name": "Miniso Infinite Secrets EDP 75ml(Blossom Tale)", "cat": "Scented Products", "price": "590.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1726812658819/4894916013706-1.jpg"}, {"name": "Forest Family 2.0 Skin-Friendly Pocket Tissues Packs (4 Packs)", "cat": "Personal Care &  Cleaning", "price": "70.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/6942083577533-1-229671D746/6942083577533-1.jpg"}, {"name": "Garden of Season Candle Set", "cat": "Scented Products", "price": "320.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/4897116381538-516412620433573.jpg"}, {"name": "Miniso It's Hand Cream(Lavender)", "cat": "Skincare", "price": "200.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1756886315296/4894916015212-1.jpg"}, {"name": "AA Battery Operated Handheld Fan  Model: ZB073", "cat": "Electronic Devices", "price": "350.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/2022072709271483-1.jpg"}, {"name": "G-007 Sunglasses", "cat": "Apparel & Accessories", "price": "400.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symLink/2023030248521097-1-8087361312/2023030248521097-1.jpg"}, {"name": "Storage Shopping Basket", "cat": "Life Department", "price": "310.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6941055174787-1.jpg"}, {"name": "Wheat Straw Double-layer Bento Box 750ml", "cat": "Life Department", "price": "N/A", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6941447581995-1.jpg"}, {"name": "Miniso Ode to Blossoms EDT 50ML(Pearl Veil)", "cat": "Scented Products", "price": "460.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1757239685882/4894916011900-1.jpg"}, {"name": "Bunny Plush Toy 25CM(Purple)", "cat": "Plush Toy", "price": "460.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/4894916008603-1-C636FC0E6C/4894916008603-1.jpg"}, {"name": "Dual Color Memory Foam U Shaped Neck Pillow(Blue)", "cat": "Life Department", "price": "550.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6941856938564-1.jpg"}, {"name": "Dual Color Memory Foam U Shaped Neck Pillow(Gray)", "cat": "Life Department", "price": "550.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6941856938557-1.jpg"}, {"name": "Sanrio Characters Portable Water Bottle (535mL)(Purple)", "cat": "Life Department", "price": "550.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/6931798812152-1-089CA6D57B/6931798812152-1.jpg"}, {"name": "Hair  Brush", "cat": "Makeup Tools", "price": "210.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/2022062793718650-1.jpg"}, {"name": "MINISO Monster Paradise Collection Scented Facial Tissues (18 Packs)", "cat": "Personal Care &  Cleaning", "price": "210.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6936735358397-91.jpg"}, {"name": "Premium Natural Cotton Swabs with Paper Sticks (Round Double Head, 420 pcs)", "cat": "Personal Care &  Cleaning", "price": "170.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/6931798872217-1-DD83AFD945/6931798872217-1.jpg"}, {"name": "Bamboo Stick Cotton Swabs 500 Count (Pointed Tips & Spiral Tips)", "cat": "Personal Care &  Cleaning", "price": "170.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6931798862232-1.jpg"}, {"name": "Coloradio Cleaning Toothbrushes (6 pcs)", "cat": "Personal Care &  Cleaning", "price": "200.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6931798889024-1.jpg"}, {"name": "Miniso Dopamine Mood Body Mist(Warm)", "cat": "Scented Products", "price": "260.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1726802824289/4894916013478-1.jpg"}, {"name": "Color Blocking Shoulder Bag(Black)", "cat": "Life Department", "price": "650.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6941856946521-1.jpg"}, {"name": "Mini Portable Standing Paddle Brush", "cat": "Makeup Tools", "price": "150.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/2022062720453678-1.jpg"}, {"name": "Cinnamoroll Assorted Cotton Swabs (240 Count)", "cat": "Personal Care &  Cleaning", "price": "170.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6931798872415-1.jpg"}, {"name": "Knights Tale Eau De Toilette(White)", "cat": "Scented Products", "price": "500.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/segmentPic/1722929379819/4894916013416-1.jpg"}, {"name": "Purple Series Shopping Basket", "cat": "Life Department", "price": "310.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/2023010419750263-1.jpg"}, {"name": "Multi-color Electric Toothbrush Kit(Pink)", "cat": "Personal Care &  Cleaning", "price": "N/A", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6931798821963-1.jpg"}, {"name": "Miniso Fresh Nail Polish Remover(Lavender)", "cat": "Cosmetics", "price": "60.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1725672502303/4894916008627-1.jpg"}, {"name": "Miniso Essence Facial Mask(Collagen)", "cat": "Skincare", "price": "60.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/4897116384119-1.jpg"}, {"name": "Miniso Soul Rhythm Deodorant Body Spray 75ML(Vibe)", "cat": "Scented Products", "price": "100.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1750403723658/4894916011610-1.jpg"}, {"name": "Miniso Soul Rhythm Deodorant Body Spray 75ML(Spark)", "cat": "Scented Products", "price": "100.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1750403723530/4894916011603-1.jpg"}, {"name": "Miniso Cleansing Multi Use Wipes 30 Sheets(Floral)", "cat": "Personal Care &  Cleaning", "price": "100.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1725675560443/4894916009082-1.jpg"}, {"name": "Minigo 4.0 Organizers (4 pcs)(Pink)", "cat": "Life Department", "price": "400.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/good-pic/20231120165818/%E7%B2%89%E5%9B%9B%E4%BB%B6.jpg"}, {"name": "F-006 Square Sunglasses", "cat": "Apparel & Accessories", "price": "400.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symLink/2023082852681390-1-5368967520/2023082852681390-1.jpg"}, {"name": "Blooming Eau De Toilette(Blissful Bouquet)", "cat": "Scented Products", "price": "N/A", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/4894916013409-1-C4649A9378/4894916013409-1.jpg"}, {"name": "Garden Of Mirror Eau De Parfum(Stars In Eyes)", "cat": "Scented Products", "price": "600.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/segmentPic/4894916013386-1.jpg"}, {"name": "Magnificent Life Lady Perfume", "cat": "Scented Products", "price": "600.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/2021122006924173-1.jpg"}, {"name": "Miniso Cinnamoroll Plush Toy 27CM", "cat": "Plush Toy", "price": "790.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1737422992812/4894916009839-1.jpg"}, {"name": "Miniso Skin Renewal Facial Mask(Rice)", "cat": "Skincare", "price": "90.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/3+steps+facial+mask17192854889470.png"}, {"name": "Miniso Dopamine Mood Body Mist(Cozy)", "cat": "Scented Products", "price": "260.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1726802823755/4894916013454-1.jpg"}, {"name": "We Bare Bears Collection 4.0 Fragrance-free Facial Tissues with Prints (9 Sheets*9 packs)", "cat": "Personal Care &  Cleaning", "price": "190.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6931798831023-1.jpg"}, {"name": "100ML Dazzle EDT Eau the Parfum(Aurora)", "cat": "Scented Products", "price": "560.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/4260585875738-1.jpg"}, {"name": "Jade Massage Set (Roller & Scraping Plate)", "cat": "Makeup Tools", "price": "370.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6936735338139-1.jpg"}, {"name": "7 Day Organizer", "cat": "Makeup Tools", "price": "N/A", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/6942083517805-1-4B4E8694CE/6942083517805-1.jpg"}, {"name": "Deep Cleansing Nose Strips(Rose)", "cat": "Skincare", "price": "170.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/4897116386519-1-3F36F94E28/4897116386519-1.jpg"}, {"name": "Miniso Sparkle Collection Smoothing Feet Mask (Rose Milk)", "cat": "Skincare", "price": "100.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1761897860119/4894916016233-1.jpg"}, {"name": "MINI FAMILY Rice Repairing Gel Moisturizer 50G", "cat": "Skincare", "price": "200.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1737425034899/4894916015052-1.jpg"}, {"name": "Women's Colorful Bifold Short Wallet (Blue)", "cat": "Life Department", "price": "440.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6941856965089-1.jpg"}, {"name": "Penguin Plush Toy 28cm(Purple)", "cat": "Plush Toy", "price": "420.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/4260661757743-1.jpg"}, {"name": "Miniso Clear Acne Pimple Patches (36 Patches)", "cat": "Skincare", "price": "120.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1725674379342/4894916008931-1.jpg"}, {"name": "Plastic Cool Water Bottle with Handle and One-Touch Flip Top Lid (620mL)(Elephant)", "cat": "Life Department", "price": "290.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6931798899474-1.jpg"}, {"name": "Miniso Hand Sanitizer Gel 29ML (Mint)", "cat": "Personal Care &  Cleaning", "price": "100.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1750403725241/4894916015687-1.jpg"}, {"name": "Solid Color Series Dry Battery Handheld Fan(Barbie Pink)", "cat": "Electronic Devices", "price": "400.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/symLink/2024102500000076/1729818778791-1.png"}, {"name": "Fabulous Day Solid Gel Air Freshener 150G(Rose Charming,Pink)", "cat": "Scented Products", "price": "N/A", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1730251453463/4894916010941-1.jpg"}, {"name": "Gradient Color Plastic Bottle with Handle 1000mL(Black White)", "cat": "Life Department", "price": "650.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/good-pic/20240325173102/\u9ed1\u767d\u5927-1.png"}, {"name": "Deep Cleansing Nose Strips(Tea Tree)", "cat": "Skincare", "price": "170.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/4897116386502-1-3D6FB3EA27/4897116386502-1.jpg"}, {"name": "800 Count Wooden Stick Cotton Swabs[200 Count X4](White)", "cat": "Personal Care &  Cleaning", "price": "N/A", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/4512812303812-1.jpg"}, {"name": "Miniso Disney Stitch Plush Toy 28CM", "cat": "Plush Toy", "price": "930.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/Stitch.jpg17471299902275.Stitch.jpg"}, {"name": "Miniso Ode to Blossoms EDT 50ML(Bloom Sonata)", "cat": "Scented Products", "price": "460.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1757239686168/4894916011917-1.jpg"}, {"name": "Miniso Dopamine Mood Body Mist(Free)", "cat": "Scented Products", "price": "260.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1726802824034/4894916013461-1.jpg"}, {"name": "Miniso Skin Renewal Facial Mask(Pearl)", "cat": "Skincare", "price": "90.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1725674380160/4894916008740-1.jpg"}, {"name": "Miniso Nourishing Feet Mask(Goat Milk Collagen)", "cat": "Skincare", "price": "100.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1739845201719/4894916008818-1.jpg"}, {"name": "Barbie Collection Stationery Set PDQ", "cat": "Stationery & Gift", "price": "360.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symLink/2023051504986752-1-4473228725/2023051504986752-1.jpg"}, {"name": "Large Capacity Gradient Color Water Bottle with Handle, 2L(Black & White)", "cat": "Life Department", "price": "600.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/2021102571485093-1.jpg"}, {"name": "Nebula Perfume (Pink)", "cat": "Scented Products", "price": "900.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/\u661f\u4e91\u7c89-1.jpg"}, {"name": "Wavy Stripes Cleaning Cloths (3 pcs)", "cat": "Life Department", "price": "160.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6936735314485-1.jpg"}, {"name": "Solid Color Series Dry Battery Handheld Fan(Yellow)", "cat": "Electronic Devices", "price": "350.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/symLink/2024102500000075/1729818778747-1.png"}, {"name": "Miniso Fresh Nail Polish Remover(Strawberry)", "cat": "Cosmetics", "price": "60.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1725672501988/4894916008610-1.jpg"}, {"name": "MINI FAMILY Mini Wipes 10 Wipes\u00d78 Packs(Juicy Lime)", "cat": "Personal Care &  Cleaning", "price": "290.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1749635581191/4894916010095-1.jpg"}, {"name": "MINI FAMILY Mini Wipes 10 Wipes\u00d78 Packs(Aloe Vera)", "cat": "Personal Care &  Cleaning", "price": "290.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1749635581112/4894916010088-1.jpg"}, {"name": "Screwdriver Set", "cat": "Life Department", "price": "190.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6941055125130-91.jpg"}, {"name": "Miniso Sparkle Collection Hand Sanitizer Gel 29ML (Rose)", "cat": "Personal Care &  Cleaning", "price": "100.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1750403725488/4894916015700-1.jpg"}, {"name": "Foldable Eyebrow Razors (3 pcs)", "cat": "Makeup Tools", "price": "170.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1744030913041/6942269581620-1.jpg"}, {"name": "Natural Beauty Facial Mask(Aloevera)", "cat": "Skincare", "price": "60.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/4260661756920-1.jpg"}, {"name": "Unscented Tissues (18 Packs)", "cat": "Personal Care &  Cleaning", "price": "210.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1748425897271/6977655590214-1.jpg"}, {"name": "Unscented Facial Tissues (3 Packs)", "cat": "Personal Care &  Cleaning", "price": "210.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1744010911028/6977655590221-1.jpg"}, {"name": "Cushion Hair Brush", "cat": "Makeup Tools", "price": "210.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/2022062793216457-1.jpg"}, {"name": "Cushion Hair Brush", "cat": "Makeup Tools", "price": "210.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/2022062825413706-1.jpg"}, {"name": "Miniso Kuromi Strawberry Collection Pendant 12CM", "cat": "Plush Toy", "price": "420.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1754451363449/4894916015885-1.jpg"}, {"name": "Miniso My Melody Strawberry Collection Pendant 12CM", "cat": "Plush Toy", "price": "420.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1754451362974/4894916015861-1.jpg"}, {"name": "Macaron Cream Box Set", "cat": "Makeup Tools", "price": "230.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/2022072532589641-1.jpg"}, {"name": "Super Value Travel Bottles Set(6pcs)", "cat": "Makeup Tools", "price": "230.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1726817482914/6941447502396-1.jpg"}, {"name": "Cloud-Like Soft Toothbrushes (2 pcs)", "cat": "Personal Care &  Cleaning", "price": "200.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/symLink/2025033100000674/1743387401277-1.png"}, {"name": "Burden Of Dreams  Eau De Toilette(Mountain Night)", "cat": "Scented Products", "price": "200.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/4260661756791-1.jpg"}, {"name": "Plastic Water Bottle with Handle and Solid Color Sleeve (1000mL)(Purple)", "cat": "Life Department", "price": "400.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/6941856985797-1-987DCB0CC9/6941856985797-1.jpg"}, {"name": "U-Shaped Neck Pillow", "cat": "Life Department", "price": "420.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6941055106269-1.jpg"}, {"name": "Disney Lilo & Stitch Collection Sitting Stitch Plush Toy", "cat": "Plush Toy", "price": "890.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/6941856942202-1-31E332E90D/6941856942202-1.jpg"}, {"name": "We Bare Bears Collection 4.0 Ceramic Cup (350mL)", "cat": "Life Department", "price": "290.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/6941856937260-1-AF8988D4D6/6941856937260-1.jpg"}, {"name": "Miniso Simple Comfort Men's Slippers(Grey,43-44)", "cat": "Apparel & Accessories", "price": "400.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1750403724398/4894916013324-1.jpg"}, {"name": "Facial Cleansing Brush", "cat": "Makeup Tools", "price": "310.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6936735324743-1.jpg"}, {"name": "Miniso Makeup Remover Wipes(Aloe Vera)", "cat": "Skincare", "price": "200.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1723793427878/4894916009310-1.jpg"}, {"name": "Coloradio Cleaning Toothbrushes (3 pcs)", "cat": "Personal Care &  Cleaning", "price": "120.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6931798889017-1.jpg"}, {"name": "MINI FAMILY Rice Cleansing Oil 140ML", "cat": "Skincare", "price": "300.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1737425034639/4894916015038-1.jpg"}, {"name": "We Bare Bears Collection 4.0 Ceramic Cup (370mL)", "cat": "Life Department", "price": "310.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/6941856937277-1-792B8E9028/6941856937277-1.jpg"}, {"name": "Miniso Simple Comfort Men's Slippers(Black,41-42)", "cat": "Apparel & Accessories", "price": "400.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1750403724268/4894916013294-1.jpg"}, {"name": "Dumbbell Water Bottle 1500mL(Black)", "cat": "Life Department", "price": "310.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6941447551004-1.jpg"}, {"name": "Miniso Retro Series Wireless Headset Model: 118(Beige)", "cat": "Electronic Devices", "price": "800.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1739845201460/4894916013928-1.jpg"}, {"name": "Barbie Collection Yoga Mat", "cat": "Sporting Goods", "price": "800.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/6942083557870-1-CC37DE02BC/6942083557870-1.jpg"}, {"name": "Travel Kit (5 pcs)", "cat": "Makeup Tools", "price": "230.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/2022062768571029-1.jpg"}, {"name": "Portable Makeup Brush Set(8 Pack)", "cat": "Makeup Tools", "price": "460.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/2022072175949021-1.jpg"}, {"name": "Miniso Large Capacity Color Block Water Bottle with Handle(1100ML)(Light Pink)", "cat": "Life Department", "price": "400.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1733215264878/4894916014307-1.jpg"}, {"name": "Miniso Skin Renewal Facial Mask(Vitamin C)", "cat": "Skincare", "price": "90.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/3+steps+facial+mask17192854889470.png"}, {"name": "Ice Cream Series Massage Hammer(Blue)", "cat": "Life Department", "price": "200.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6936735315574-1.jpg"}, {"name": "Miniso Simple Comfort Men's Slippers(Grey,41-42)", "cat": "Apparel & Accessories", "price": "400.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1750403724328/4894916013317-1.jpg"}, {"name": "Cinnamonroll Lunch Box 380mL(Blue)", "cat": "Kitchenware", "price": "190.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1761897860434/4894916017384-1.jpg"}, {"name": "Dual-Color Bath Ball(Blue)", "cat": "Personal Care &  Cleaning", "price": "90.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6936735316397-1.jpg"}, {"name": "Miniso My Melody Strawberry Collection Plush Toy 25CM", "cat": "Plush Toy", "price": "790.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1754451362838/4894916015830-1.jpg"}, {"name": "Miniso Kuromi Strawberry Collection Plush Toy 25CM", "cat": "Plush Toy", "price": "790.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1754451363297/4894916015854-1.jpg"}, {"name": "Miniso Fragrance Sachet(Ocean)", "cat": "Scented Products", "price": "60.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1725674379929/4894916008689-1.jpg"}, {"name": "Plastic Water Bottle with Handle and Solid Color Sleeve (1000mL)(Blue)", "cat": "Life Department", "price": "400.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/6941856985803-1-98D74229DD/6941856985803-1.jpg"}, {"name": "Miniso Retro Series Wireless Headset Model: 118(Black)", "cat": "Electronic Devices", "price": "800.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1739845201382/4894916013911-1.jpg"}, {"name": "Miniso Lotso Strawberry Collection Plush Toy 35CM", "cat": "Plush Toy", "price": "1300.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1754451363762/4894916015946-1.jpg"}, {"name": "Color Blocking Shoulder Bag(Beige)", "cat": "Life Department", "price": "650.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6941856946514-1.jpg"}, {"name": "We Bare Bears Collection 4.0 Ceramic Cup (350mL)", "cat": "Life Department", "price": "290.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/6941856937246-1-A79BFE5122/6941856937246-1.jpg"}, {"name": "Miniso Fragrance Sachet(Lavender)", "cat": "Scented Products", "price": "60.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1725674379853/4894916008672-1.jpg"}, {"name": "Hair Claw Clip(Pink)", "cat": "Apparel & Accessories", "price": "120.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/2022062436214539-1.jpg"}, {"name": "Miniso Fragrance Sachet(Rose)", "cat": "Scented Products", "price": "60.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1725674380003/4894916008696-1.jpg"}, {"name": "Sports Arm Bag(Black)", "cat": "Life Department", "price": "230.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6941501533229-1.jpg"}, {"name": "Square Sunglasses", "cat": "Apparel & Accessories", "price": "400.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/2021032336338947-1.jpg"}, {"name": "Miniso Large Capacity Color Block Water Bottle with Handle(1100ML)(Purple)", "cat": "Life Department", "price": "400.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1733215264973/4894916014321-1.jpg"}, {"name": "We Bare Bears Collection 4.0 Ceramic Cup with Lid (400mL)", "cat": "Life Department", "price": "310.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/6941856937284-1-C0B2939029/6941856937284-1.jpg"}, {"name": "Miniso Large Capacity Color Block Water Bottle with Handle(1100ML)(Grey)", "cat": "Life Department", "price": "400.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1733215264936/4894916014314-1.jpg"}, {"name": "Miniso Simple Comfort Men's Slippers(Black,43-44)", "cat": "Apparel & Accessories", "price": "400.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1750403724300/4894916013300-1.jpg"}, {"name": "Miniso Disney Lilo & Stitch Collection Stitch 12-inch Plush Toy", "cat": "Plush Toy", "price": "1000.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symLink/2023053075199684-1-29E73AE270/2023053075199684-1.jpg"}, {"name": "Miniso Sparkle Collection Shimmer Body Mist(Galaxy)", "cat": "Scented Products", "price": "350.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1757239686950/4894916018831-1.jpg"}, {"name": "Plastic Water Bottle with Handle and Solid Color Sleeve (1000mL)(Pink)", "cat": "Life Department", "price": "400.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/6941856985810-1-98DD2504C9/6941856985810-1.jpg"}, {"name": "Miniso Fragrance Sachet(Jasmine)", "cat": "Scented Products", "price": "60.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1725674379753/4894916008665-1.jpg"}, {"name": "Miniso Sparkle Collection Shimmer Body Mist(Cosmos)", "cat": "Scented Products", "price": "350.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1757239687023/4894916018848-1.jpg"}, {"name": "Plastic Water Bottle with Handle and Solid Color Sleeve (1000mL)(Black)", "cat": "Life Department", "price": "400.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symlink/6941856985780-1-987770ECCC/6941856985780-1.jpg"}, {"name": "Classic Gradient Sunglasses", "cat": "Apparel & Accessories", "price": "400.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/2021032336214352-1.jpg"}, {"name": "Square Sunglasses", "cat": "Apparel & Accessories", "price": "400.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/2021032336306509-1.jpg"}, {"name": "Hair Claw Clip(Black)", "cat": "Apparel & Accessories", "price": "120.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/2022062435728373-1.jpg"}, {"name": "Hair Claw Clip(Brown)", "cat": "Apparel & Accessories", "price": "120.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/2022062435759952-1.jpg"}, {"name": "Solid Color Series Dry Battery Handheld Fan(Blue)", "cat": "Electronic Devices", "price": "350.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/symLink/2024102500000074/1729818778693-1.png"}, {"name": "Miniso Solid Color Series Memory Foam U-shaped Pillow(Grey)", "cat": "Life Department", "price": "450.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1730699416245/6942083508186-1.jpg"}, {"name": "G-002 Sunglasses", "cat": "Apparel & Accessories", "price": "400.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symLink/2023030248521097-1-8087361312/2023030248521097-1.jpg"}, {"name": "G-029 Sunglasses", "cat": "Apparel & Accessories", "price": "400.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symLink/2023030248521097-1-8087361312/2023030248521097-1.jpg"}, {"name": "Square Sunglasses", "cat": "Apparel & Accessories", "price": "400.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/2021032336245532-1.jpg"}, {"name": "G-003 Sunglasses", "cat": "Apparel & Accessories", "price": "400.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symLink/2023030248521097-1-8087361312/2023030248521097-1.jpg"}, {"name": "G-038 Sunglasses", "cat": "Apparel & Accessories", "price": "400.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symLink/2023030248521097-1-8087361312/2023030248521097-1.jpg"}, {"name": "G-041 Sunglasses", "cat": "Apparel & Accessories", "price": "400.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symLink/2023072570265984-1-4379416264/2023072570265984-1.jpg"}, {"name": "Miniso Large Capacity Color Block Water Bottle with Handle(1100ML)(Black)", "cat": "Life Department", "price": "400.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/segmentPic/1733215264817/4894916014291-1.jpg"}, {"name": "Classic Pilot Sunglasses", "cat": "Apparel & Accessories", "price": "400.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/2021032336423528-1.jpg"}, {"name": "Solid Color Series Dry Battery Handheld Fan(White)", "cat": "Electronic Devices", "price": "350.0", "img": "https://miniso-plm.oss-cn-shenzhen.aliyuncs.com/symLink/2024102500000073/1729818778643-1.png"}, {"name": "F-020 Sunglasses", "cat": "Apparel & Accessories", "price": "400.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/symLink/2023082852681390-1-5368967520/2023082852681390-1.jpg"}, {"name": "Sports Arm Bag(Grey)", "cat": "Life Department", "price": "230.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/6941501533236-1.jpg"}, {"name": "Hair Claw Clip(Transparent)", "cat": "Apparel & Accessories", "price": "120.0", "img": "https://miniso-pic.oss-cn-shenzhen.aliyuncs.com/2022062435788506-1.jpg"}];
+
+    // --- ANIMATION OBSERVER ---
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+
+    // --- INIT ---
+    window.onload = () => {
+        renderFilters();
+        renderProducts(products);
+    };
+
+    function renderFilters() {
+        const cats = new Set(products.map(p => p.cat));
+        const container = document.getElementById('filters');
+        
+        Array.from(cats).sort().forEach(cat => {
+            const btn = document.createElement('button');
+            btn.className = 'pill';
+            btn.innerText = cat;
+            btn.onclick = (e) => filter(cat, e);
+            container.appendChild(btn);
+        });
+    }
+
+    function filter(cat, event) {
+        document.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+        event.target.classList.add('active');
+        
+        const filtered = cat === 'All' ? products : products.filter(p => p.cat === cat);
+        renderProducts(filtered);
+    }
+
+    function renderProducts(list) {
+        const grid = document.getElementById('grid');
+        grid.innerHTML = '';
+        
+        list.forEach((p, i) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            // Staggered entry animation
+            card.style.transitionDelay = `${i * 50}ms`; 
+            
+            // Format Price
+            let displayPrice = p.price;
+            if(displayPrice !== 'N/A' && displayPrice !== 'nan') {
+                const priceVal = parseFloat(displayPrice);
+                displayPrice = '₹' + priceVal.toLocaleString('en-IN');
+            } else {
+                displayPrice = '<span style="font-size:0.8rem; color:#999">Check Store</span>';
+            }
+            
+            card.innerHTML = `
+                <div class="like-btn"><i class="fas fa-heart"></i></div>
+                <div class="img-box">
+                    <img src="${p.img}" loading="lazy" onerror="this.src='https://placehold.co/400?text=Miniso'">
+                </div>
+                <div class="info">
+                    <span class="cat-tag">${p.cat}</span>
+                    <div class="title" title="${p.name}">${p.name}</div>
+                    <div class="bottom-row">
+                        <div class="price">${displayPrice}</div>
+                        <div class="buy-icon"><i class="fas fa-arrow-right"></i></div>
+                    </div>
+                </div>
+            `;
+            
+            grid.appendChild(card);
+            observer.observe(card);
+        });
+    }
+</script>
+
+</body>
+</html>
